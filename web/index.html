@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALS longitudinal explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Workspace">
+    <div class="brand">ALS Explorer</div>
+    <label for="patient">Example patient</label>
+    <select id="patient"></select>
+    <nav aria-label="Patient overview sections">
+      <a href="#signals">Signal trends</a>
+      <a href="#peg">PEG forecast</a>
+      <a href="#visits">Visit details</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="screen-header">
+      <h1>Patient overview</h1>
+      <p>Synthetic cases · Research prototype</p>
+    </header>
+    <p id="status" role="status"></p>
+    <section id="workspace" hidden>
+      <section class="patient-header" aria-labelledby="patient-name">
+        <h2 id="patient-name"></h2>
+        <dl id="profile" class="profile"></dl>
+      </section>
+      <div class="patient-grid">
+        <section id="signals" class="panel" aria-labelledby="signals-title">
+          <h2 id="signals-title">Signal trends</h2>
+          <div class="controls">
+            <label>Signal <select id="signal"></select></label>
+            <label class="toggle"><input id="trend" type="checkbox"> Show projection</label>
+          </div>
+          <h3 id="chart-title"></h3>
+          <canvas id="chart" role="img"></canvas>
+          <p id="chart-note"></p>
+          <p id="trend-note"></p>
+        </section>
+        <section id="peg" class="panel" aria-labelledby="peg-title">
+          <h2 id="peg-title">Six-month PEG placement forecast</h2>
+          <p>Scripted probabilities for the six months after each visit.</p>
+          <label for="peg-reference">Demo reference <output id="peg-reference-value" for="peg-reference">50%</output></label>
+          <input id="peg-reference" type="range" min="0" max="100" step="1" value="50">
+          <canvas id="peg-chart" role="img"></canvas>
+          <p id="peg-summary" role="status"></p>
+          <details>
+            <summary>About this forecast</summary>
+            <p>The dashed line is a discussion reference. It carries no recommendation to place a PEG. The published model uses age at evaluation, ALSFRS-R bulbar subscore and seated FVC. <a href="https://pubmed.ncbi.nlm.nih.gov/41561680/">Lizio et al.</a></p>
+          </details>
+        </section>
+        <section id="visits" class="panel" aria-labelledby="visit-title">
+          <h2 id="visit-title">Visit details</h2>
+          <label>Visit <select id="visit"></select></label>
+          <dl id="measurements" class="profile"></dl>
+          <div id="scores" class="scores"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
