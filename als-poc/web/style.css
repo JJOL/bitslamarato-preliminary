@@ -90,3 +90,37 @@ td { text-align: right; white-space: nowrap; padding-left: 6px; }
 @media (max-width: 530px) {
   .patient-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.nav-label {
+  padding: 0 10px;
+  color: #b6d3d0;
+  font-size: .78rem;
+  font-weight: 650;
+}
+.sidebar a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .88rem;
+}
+.sidebar a span { color: #b6d3d0; }
+.panel:target { outline: 2px solid #08786f; outline-offset: 2px; }
+.demo-label, .toggle {
+  color: #784317;
+  background: #fff3e1;
+  border: 1px solid #ead3b1;
+  border-radius: 6px;
+}
+.demo-label { display: inline-block; font-size: .73rem; padding: 1px 5px; vertical-align: middle; }
+.toggle { padding: 4px 7px; cursor: pointer; }
+.toggle input { accent-color: #9e500f; }
+.toggle:has(input:disabled) {
+  color: #495c5d;
+  background: #edf2f2;
+  border-color: #d3dddd;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .nav-label { flex-basis: 100%; padding: 0; }
+}

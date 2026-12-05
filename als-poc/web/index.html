@@ -12,10 +12,11 @@
     <div class="brand">ALS Explorer</div>
     <label for="patient">Example patient</label>
     <select id="patient"></select>
-    <nav aria-label="Patient overview sections">
-      <a href="#signals">Signal trends</a>
-      <a href="#peg">PEG forecast</a>
-      <a href="#visits">Visit details</a>
+    <nav aria-label="Jump to a section">
+      <p class="nav-label">On this page</p>
+      <a href="#signals">Signal trends <span aria-hidden="true">↓</span></a>
+      <a href="#peg">PEG forecast <span aria-hidden="true">↓</span></a>
+      <a href="#visits">Visit details <span aria-hidden="true">↓</span></a>
     </nav>
   </aside>
   <main>
@@ -30,19 +31,22 @@
         <dl id="profile" class="profile"></dl>
       </section>
       <div class="patient-grid">
-        <section id="signals" class="panel" aria-labelledby="signals-title">
+        <section id="signals" class="panel" tabindex="-1" aria-labelledby="signals-title">
           <h2 id="signals-title">Signal trends</h2>
           <div class="controls">
             <label>Signal <select id="signal"></select></label>
-            <label class="toggle"><input id="trend" type="checkbox"> Show projection</label>
+            <label class="toggle">
+              <input id="trend" type="checkbox" aria-describedby="trend-note">
+              Show demo projection
+            </label>
           </div>
           <h3 id="chart-title"></h3>
           <canvas id="chart" role="img"></canvas>
           <p id="chart-note"></p>
           <p id="trend-note"></p>
         </section>
-        <section id="peg" class="panel" aria-labelledby="peg-title">
-          <h2 id="peg-title">Six-month PEG placement forecast</h2>
+        <section id="peg" class="panel" tabindex="-1" aria-labelledby="peg-title">
+          <h2 id="peg-title">Six-month PEG placement forecast <span class="demo-label">Demo</span></h2>
           <p>Scripted probabilities for the six months after each visit.</p>
           <label for="peg-reference">Demo reference <output id="peg-reference-value" for="peg-reference">50%</output></label>
           <input id="peg-reference" type="range" min="0" max="100" step="1" value="50">
@@ -53,7 +57,7 @@
             <p>The dashed line is a discussion reference. It carries no recommendation to place a PEG. The published model uses age at evaluation, ALSFRS-R bulbar subscore and seated FVC. <a href="https://pubmed.ncbi.nlm.nih.gov/41561680/">Lizio et al.</a></p>
           </details>
         </section>
-        <section id="visits" class="panel" aria-labelledby="visit-title">
+        <section id="visits" class="panel" tabindex="-1" aria-labelledby="visit-title">
           <h2 id="visit-title">Visit details</h2>
           <label>Visit <select id="visit"></select></label>
           <dl id="measurements" class="profile"></dl>

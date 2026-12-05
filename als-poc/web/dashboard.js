@@ -64,15 +64,22 @@ function renderChart() {
   const signal = signalSelect.value;
   const [label, unit] = data.signals[signal];
   const trend = patient.trends[signal] ?? [];
+  const supportsTrend = signal === "weight" || signal === "fvc";
   trendToggle.disabled = !trend.length;
-  const showTrend = trendToggle.checked && trend.length > 0;
+  const showTrend = trendToggle.checked && !trendToggle.disabled;
   const points = patient.visits.map(v => ({ month: v.month, value: v[signal] }));
   byId("chart-title").textContent = `${label} (${unit})`;
   canvas.setAttribute("aria-label", points.map(p => `Month ${p.month}: ${format(p.value, unit)}`).join("; "));
   byId("chart-note").textContent = "Months since first recorded visit. Gaps indicate missing measurements.";
-  byId("trend-note").textContent = showTrend
-    ? "Dashed line: three-month linear extrapolation from the last observed value using the slope of the latest available measurements. Synthetic demonstration only."
-    : "Projection is available for weight and FVC with at least three measurements.";
+  let trendNote = "Enable the demo projection to extend the recent trend by three months.";
+  if (!supportsTrend) {
+    trendNote = "Projection is available for weight and FVC only.";
+  } else if (trendToggle.disabled) {
+    trendNote = "Projection unavailable for this patient. At least three measurements are needed.";
+  } else if (showTrend) {
+    trendNote = "The dashed line extends the recent trend by three months using synthetic measurements.";
+  }
+  byId("trend-note").textContent = trendNote;
   drawSeries(canvas, points, { bound: unit.startsWith("/") ? Number(unit.slice(1)) : null,
     trend: showTrend ? trend : [] });
 }
