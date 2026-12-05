@@ -2,6 +2,7 @@ services:
   - type: web
     name: bitslamarato-pre-ch1
     runtime: python
+    rootDir: als-poc
     plan: free
     buildCommand: python -m py_compile app.py
     startCommand: python app.py

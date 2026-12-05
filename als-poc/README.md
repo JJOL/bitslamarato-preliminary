@@ -35,17 +35,18 @@ The displayed rate divides the difference between the two latest available estim
 
 ## Deploy on Render
 
-Publish this `als-poc` directory as its own Git repository. The parent directory contains working materials outside the demo. In the existing `bitslamarato-pre-ch1` Render project, create or configure a **Web Service** from that repository.
+Publish the parent `preliminary` repository and select it when creating or configuring a **Web Service** in the existing `bitslamarato-pre-ch1` Render project. The ALS prototype lives in the `als-poc` service root, alongside any future prototypes.
 
 | Setting | Value |
 |---|---|
 | Name | `bitslamarato-pre-ch1` |
 | Runtime | Python |
+| Root directory | `als-poc` |
 | Build command | `python -m py_compile app.py` |
 | Start command | `python app.py` |
 | Health check path | `/healthz` |
 | Instance | Free for the prototype |
 
-Leave the root directory blank for a repository containing the contents of `als-poc`. If you publish the app under an `als-poc` directory in an existing repository, set the Render root directory to `als-poc` when configuring the service manually. The included `render.yaml` is an alternative for creating the service from a repository rooted at `als-poc`. Use the manual settings to place the service in the existing Render project.
+The repository-level `render.yaml` describes the same service for Blueprint deployments. Use the manual settings to place the service in the existing Render project.
 
 Render injects `PORT`. The app uses that port and binds to all interfaces on Render. Local startup defaults to `127.0.0.1:8765`. The public demo serves synthetic cases only. Keep real patient data and access credentials out of the hosted demo.

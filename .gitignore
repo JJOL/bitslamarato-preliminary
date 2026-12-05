@@ -4,3 +4,8 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+
+# Local research outputs and access notes
+/preliminary-report.md
+/preliminary-report.pdf
+/snyapsis-data-codes-back.txt
