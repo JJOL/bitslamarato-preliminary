@@ -11,7 +11,7 @@ From the preliminary directory, run `python3 als-poc/app.py` and visit http://12
 
 ## Where to extend it
 
-Python defines the synthetic cases, signal catalog and formulas in `app.py`. The browser reads the JSON from `GET /api/demo` and renders it in `web/dashboard.js`. Once PRO-ACT access arrives, write a separate adapter that maps observations to sorted patient visit records and preserves missing values and units. Review the data-use terms before loading real records into any shared deployment.
+Python defines the synthetic cases, signal catalog and formulas in `app.py`. The browser reads the JSON from `GET /als-poc/api/demo when mounted` and renders it in `web/dashboard.js`. Once PRO-ACT access arrives, write a separate adapter that maps observations to sorted patient visit records and preserves missing values and units. Review the data-use terms before loading real records into any shared deployment.
 
 ## What to practice before the hackathon
 
@@ -35,18 +35,20 @@ The displayed rate divides the difference between the two latest available estim
 
 ## Deploy on Render
 
-Publish the parent `preliminary` repository and select it when creating or configuring a **Web Service** in the existing `bitslamarato-pre-ch1` Render project. The ALS prototype lives in the `als-poc` service root, alongside any future prototypes.
+Publish the parent `preliminary` repository and select it when creating or configuring a **Web Service** in the existing `bitslamarato-pre-ch1` Render project. The service runs from the repository root and serves the ALS dashboard at `/als-poc/`. The homepage links to the available prototypes.
 
 | Setting | Value |
 |---|---|
 | Name | `bitslamarato-pre-ch1` |
 | Runtime | Python |
-| Root directory | `als-poc` |
-| Build command | `python -m py_compile app.py` |
-| Start command | `python app.py` |
+| Root directory | Blank (repository root) |
+| Build command | `python -m py_compile serve.py als-poc/app.py` |
+| Start command | `python serve.py` |
 | Health check path | `/healthz` |
 | Instance | Free for the prototype |
 
 The repository-level `render.yaml` describes the same service for Blueprint deployments. Use the manual settings to place the service in the existing Render project.
+
+Run `python3 serve.py` from the repository root to preview the shared service locally. When adding a prototype, register its route and homepage link in `serve.py`. A push triggers the usual application deploy with the existing Render settings.
 
 Render injects `PORT`. The app uses that port and binds to all interfaces on Render. Local startup defaults to `127.0.0.1:8765`. The public demo serves synthetic cases only. Keep real patient data and access credentials out of the hosted demo.

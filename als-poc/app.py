@@ -97,13 +97,19 @@ def demo_data():
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
+        self.serve_als(send_body=True)
+
+    def do_HEAD(self):
+        self.serve_als(send_body=False)
+
+    def serve_als(self, *, send_body):
         path = urlsplit(self.path).path
         if path == "/healthz":
             payload = b'{"status":"ok"}'
         elif path == "/api/demo":
             payload = json.dumps(demo_data()).encode()
         elif path in ("/", "/index.html", "/style.css", "/dashboard.js"):
-            return super().do_GET()
+            return super().do_GET() if send_body else super().do_HEAD()
         else:
             self.send_error(404)
             return
@@ -111,7 +117,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
-        self.wfile.write(payload)
+        if send_body:
+            self.wfile.write(payload)
 
 
 if __name__ == "__main__":

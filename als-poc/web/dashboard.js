@@ -183,7 +183,7 @@ function renderPatient() {
 }
 
 async function start() {
-  const response = await fetch("/api/demo");
+  const response = await fetch("api/demo");
   if (!response.ok) throw new Error("Demo data request failed");
   data = await response.json();
   options(patientSelect, data.patients.map((p, index) => [index, `${p.id} · ${p.label}`]));
